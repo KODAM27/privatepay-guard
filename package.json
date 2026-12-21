@@ -1,0 +1,22 @@
+{
+  "name": "privatepay-guard",
+  "version": "0.1.0",
+  "description": "PrivatePay Guard — AnomaPay private payments with agent guardrails (BNB Privacy Hackathon)",
+  "main": "index.js",
+  "scripts": {
+    "build": "esbuild src/app.js --bundle --format=iife --outfile=dist/app.js --loader:.wasm=file",
+    "test": "node --test",
+    "serve": "python3 -m http.server 4173"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@anomaorg/anoma-app-sdk": "^2.0.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "qrcode": "^1.5.4"
+  },
+  "type": "module"
+}

@@ -1,0 +1,11 @@
+import test from 'node:test'; import assert from 'node:assert/strict';
+import {evaluatePayment,paymentLink,splitPayroll,privacyExplainer,DEMO_RECIPIENTS} from '../src/logic.mjs';
+const policy={perTxLimit:100,dailyLimit:250,approvalThreshold:50,allowlistOnly:true,allowlist:DEMO_RECIPIENTS};
+test('approves small allowlisted payment',()=>assert.equal(evaluatePayment({amount:20,recipient:DEMO_RECIPIENTS[0].payAddress,policy}).decision,'approved'));
+test('needs approval at threshold',()=>assert.equal(evaluatePayment({amount:50,recipient:DEMO_RECIPIENTS[0].payAddress,policy}).decision,'needs-approval'));
+test('blocks non-allowlisted',()=>assert.equal(evaluatePayment({amount:10,recipient:'stranger',policy}).decision,'blocked'));
+test('blocks daily budget overflow',()=>assert.equal(evaluatePayment({amount:90,recipient:DEMO_RECIPIENTS[0].payAddress,policy,spentToday:200}).decision,'blocked'));
+test('blocks zero',()=>assert.equal(evaluatePayment({amount:0,recipient:DEMO_RECIPIENTS[0].payAddress,policy}).decision,'blocked'));
+test('payment link carries no keys',()=>{const l=paymentLink('https://example.app/',{payAddress:'abc',amount:12,note:'thanks'});assert.match(l,/pay=abc/);assert.doesNotMatch(l,/private|keyring|secret/i);});
+test('payroll split sums exactly',()=>{const s=splitPayroll(100,[{name:'a',weight:1},{name:'b',weight:2}]);assert.equal(s.reduce((a,x)=>a+x.amount,0),100);});
+test('privacy explainer separates public hidden',()=>{const p=privacyExplainer();assert.ok(p.public.length&&p.hidden.length);});

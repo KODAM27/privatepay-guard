@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PrivatePay Guard — AnomaPay privacy, with guardrails</title><link rel="stylesheet" href="styles.css"></head>
+<body><header><div class="logo">🛡️</div><div><h1>PrivatePay Guard</h1><p>Private payments on BNB Chain via AnomaPay — with budgets, allowlists & human approval.</p></div>
+<span class="badge">BNB Privacy Hackathon · AnomaPay track</span></header>
+<main>
+<section class="card hero"><h2>An AI payment agent you can actually trust</h2>
+<p>Give an agent a budget, not your whole wallet. PrivatePay Guard checks every payment against your policy <b>before</b> it touches the shielded pool, then explains in plain language what stays private and what does not.</p>
+<div class="stats"><div><b id="spent">0</b><span>USDT spent today (demo)</span></div><div><b id="remaining">250</b><span>USDT budget left</span></div><div><b id="sdkStatus">…</b><span>Anoma SDK</span></div></div></section>
+
+<section class="card"><h2>1 · Your Pay Address</h2><p class="muted">Generated locally with the real <code>@anomaorg/anoma-app-sdk</code>. Keys never leave this tab.</p>
+<button id="gen">Generate my Pay Address</button><div id="payAddr" class="mono break"></div><div id="qr"></div>
+<label>Request amount (USDT)<input id="reqAmt" type="number" value="25"></label>
+<label>Note<input id="reqNote" value="Thanks for the design work"></label>
+<button id="makeLink" class="secondary">Create payment link + QR</button><div id="linkOut" class="mono break"></div></section>
+
+<section class="card"><h2>2 · Guard policy</h2>
+<label>Per-payment limit (USDT)<input id="perTx" type="number" value="100"></label>
+<label>Daily budget (USDT)<input id="daily" type="number" value="250"></label>
+<label>Human approval from (USDT)<input id="threshold" type="number" value="50"></label>
+<label class="check"><input id="allowOnly" type="checkbox" checked> Allowlist only</label>
+<h3>Allowlist</h3><ul id="allowlist"></ul>
+<label>Add recipient name<input id="newName" placeholder="Budi — Editor"></label>
+<label>Pay Address<input id="newAddr" placeholder="Paste AnomaPay Pay Address"></label>
+<button id="addRec" class="secondary">Add to allowlist</button></section>
+
+<section class="card"><h2>3 · Ask the agent to pay</h2>
+<label>Recipient<select id="recipient"></select></label>
+<label>Amount (USDT)<input id="amount" type="number" value="20"></label>
+<label>Purpose<input id="purpose" value="Freelance payout"></label>
+<button id="pay">Check policy & pay privately</button>
+<div id="decision"></div>
+<p class="muted">Demo ledger: payments are simulated locally and labelled as such. Real shielded sends need Heliax backend/indexer credentials (see README) — this app never fakes a transaction hash.</p></section>
+
+<section class="card"><h2>What is private, honestly?</h2><div class="cols"><div><h3>👀 Public</h3><ul id="pub"></ul></div><div><h3>🔒 Hidden in shielded pool</h3><ul id="hid"></ul></div></div><p id="privNote" class="muted"></p></section>
+
+<section class="card"><h2>Activity (demo ledger)</h2><ul id="ledger"><li class="muted">No payments yet.</li></ul></section>
+</main><footer>Built for BNB Chain Privacy Hackathon — AnomaPay “Onchain Privacy Made Easy”. LLM-assisted build, disclosed.</footer>
+<script src="dist/app.js"></script></body></html>
