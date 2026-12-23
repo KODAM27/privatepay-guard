@@ -31,7 +31,7 @@ With Heliax credentials, the send path plugs in: Permit2 deposit → mint, `Para
 ```bash
 npm install
 npm test        # 8 policy/link/payroll tests
-npm run build   # esbuild bundle -> dist/app.js
+npm run build   # esbuild ESM bundle -> dist/app.js (Anoma WASM embedded, single text file)
 npm run serve   # http://127.0.0.1:4173
 ```
 Node ≥22 recommended (Anoma SDK requirement).
@@ -44,7 +44,7 @@ Node ≥22 recommended (Anoma SDK requirement).
 
 ## Still needed before submit (≤15 Jan 2027)
 1. Request Heliax backend/indexer credentials; wire real mint/send/burn if issued.
-2. Public repo + hosted website.
+2. Hosted website: GitHub Pages from `main` root -> https://kodam27.github.io/privatepay-guard/ (enable in repo Settings > Pages).
 3. X post introducing the product (user decision — not posted).
 4. Video pitch.
 5. Screenshots from a real browser session.
