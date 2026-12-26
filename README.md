@@ -42,12 +42,23 @@ Node ≥22 recommended (Anoma SDK requirement).
 - **Ease**: familiar patterns (links, QR, budgets, allowlists), no seed phrase to receive, plain-language privacy.
 - **Completeness**: working app + tests + honest limits + clear credential-gated next step.
 
+## Evidence (checkable)
+- Live demo (no login): https://kodam27.github.io/privatepay-guard/ — SDK status "ready" verified 23 Dec 2026.
+- Repo: https://github.com/KODAM27/privatepay-guard
+- Pitch video (Unlisted): https://youtu.be/5fltxlCCqJI
+- Tests: `npm test` — 8 policy/link/payroll tests.
+- Screenshots: `shot-hosting-home.png`, `shot-hosting-demo.png` (real browser session, hosted build).
+
+## Milestones
+- 21 Dec 2026: registered (HackQuest, AnomaPay track), app + policy engine built, repo + pitch video published.
+- 23 Dec 2026: hosting fixed (ESM bundle, embedded WASM) and verified live on GitHub Pages; SDK ready, Pay Address + QR + demo-ledger flow tested end-to-end, 8/8 tests.
+- 24 Dec 2026: audited against winner-standard playbook; README evidence/milestones added.
+- 26 Dec 2026: README made push-ready (removed stale local-only note); tests re-run 8/8.
+
 ## Still needed before submit (≤15 Jan 2027)
-1. Request Heliax backend/indexer credentials; wire real mint/send/burn if issued.
-2. Hosted website: GitHub Pages from `main` root -> https://kodam27.github.io/privatepay-guard/ (enable in repo Settings > Pages).
-3. X post introducing the product (user decision — not posted).
-4. Video pitch.
-5. Screenshots from a real browser session.
+1. X account + X post introducing the product (user decision — account not ready yet, not posted).
+2. HackQuest submission form (draft prepared separately; submit only on user order).
+3. Optional: request Heliax backend/indexer credentials; wire real mint/send/burn only if issued. Without them the demo-ledger limit above stands — do not fake onchain success.
 
 LLM-assisted build, disclosed per track rules (technical / LLM-assisted / non-code entries welcome).
 MIT license.
